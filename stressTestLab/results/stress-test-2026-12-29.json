@@ -1,0 +1,245 @@
+{
+  "baseText": "On the 1 day chart, buy BTC when RSI(14) is under 30. Sell when RSI(14) is over 70.",
+  "anchorDate": "2026-12-29",
+  "capital": 1000,
+  "concurrency": 2,
+  "generatedAt": "2026-12-29T08:30:59.100Z",
+  "score": {
+    "tested": 10,
+    "refused": 0,
+    "errors": 2,
+    "profitableCount": 0,
+    "percentProfitable": 0,
+    "median": -30.53,
+    "worst": -65.92,
+    "best": -24.31,
+    "label": "Fragile",
+    "weakWarning": null
+  },
+  "budget": {
+    "utcDay": "2026-12-29",
+    "requestsLastMinute": 10,
+    "requestsPerMinuteLimit": 59,
+    "requestsPerMinuteRemaining": 49,
+    "decodesToday": 12,
+    "decodesPerDayLimit": 99,
+    "decodesPerDayRemaining": 87,
+    "deepBacktestsToday": 0,
+    "deepBacktestsPerDayLimit": 4,
+    "deepBacktestsPerDayRemaining": 4
+  },
+  "results": [
+    {
+      "variation": {
+        "id": "var-01-baseline",
+        "label": "Baseline",
+        "kind": "baseline",
+        "text": "On the 1 day chart, buy BTC when RSI(14) is under 30. Sell when RSI(14) is over 70.",
+        "symbol": "BTC"
+      },
+      "status": "completed",
+      "decodeId": "6714f5e9-eb9c-423a-9e4b-b34a50173eae",
+      "confidence": "clear",
+      "netPct": -30.53,
+      "annualisedPct": -7.02,
+      "days": 1826,
+      "trades": 15,
+      "refusalReason": null,
+      "error": null
+    },
+    {
+      "variation": {
+        "id": "var-02-thresholds-25-75-tighter",
+        "label": "Thresholds 25/75 (tighter)",
+        "kind": "parameter",
+        "text": "On the 1 day chart, buy BTC when RSI(14) is under 25. Sell when RSI(14) is over 75. Check once per day at close.",
+        "symbol": "BTC"
+      },
+      "status": "completed",
+      "decodeId": "eb4f927f-a7ac-41b6-ab33-ac9b58e4d126",
+      "confidence": "clear",
+      "netPct": -53.23,
+      "annualisedPct": -14.09,
+      "days": 1826,
+      "trades": 9,
+      "refusalReason": null,
+      "error": null
+    },
+    {
+      "variation": {
+        "id": "var-03-thresholds-35-65-looser",
+        "label": "Thresholds 35/65 (looser)",
+        "kind": "parameter",
+        "text": "On the 1 day chart, buy BTC when RSI(14) is under 35. Sell when RSI(14) is over 65. Check once per day at close.",
+        "symbol": "BTC"
+      },
+      "status": "completed",
+      "decodeId": "0a9f0d02-f298-4fc9-95bc-5e96abc41c76",
+      "confidence": "clear",
+      "netPct": -24.37,
+      "annualisedPct": -5.43,
+      "days": 1826,
+      "trades": 25,
+      "refusalReason": null,
+      "error": null
+    },
+    {
+      "variation": {
+        "id": "var-04-thresholds-20-80-extreme",
+        "label": "Thresholds 20/80 (extreme)",
+        "kind": "parameter",
+        "text": "On the 1 day chart, buy BTC when RSI(14) is under 20. Sell when RSI(14) is over 80. Check once per day at close.",
+        "symbol": "BTC"
+      },
+      "status": "completed",
+      "decodeId": "44e29a1d-5662-4fa3-9e8e-c471b37951d1",
+      "confidence": "clear",
+      "netPct": -40.32,
+      "annualisedPct": -9.8,
+      "days": 1826,
+      "trades": 7,
+      "refusalReason": null,
+      "error": null
+    },
+    {
+      "variation": {
+        "id": "var-05-thresholds-40-60-wider",
+        "label": "Thresholds 40/60 (wider)",
+        "kind": "parameter",
+        "text": "On the 1 day chart, buy BTC when RSI(14) is under 40. Sell when RSI(14) is over 60. Check once per day at close.",
+        "symbol": "BTC"
+      },
+      "status": "error",
+      "netPct": null,
+      "annualisedPct": null,
+      "days": null,
+      "trades": null,
+      "refusalReason": null,
+      "error": "[timeout] Request timed out — request timed out after 90000ms"
+    },
+    {
+      "variation": {
+        "id": "var-06-rsi-7-period",
+        "label": "RSI(7) period",
+        "kind": "parameter",
+        "text": "On the 1 day chart, buy BTC when RSI(7) is under 30. Sell when RSI(14) is over 70. Check once per day at close.",
+        "symbol": "BTC"
+      },
+      "status": "completed",
+      "decodeId": "a5669bea-98fe-412e-97ae-b3c73badf154",
+      "confidence": "clear",
+      "netPct": -45.19,
+      "annualisedPct": -11.32,
+      "days": 1826,
+      "trades": 47,
+      "refusalReason": null,
+      "error": null
+    },
+    {
+      "variation": {
+        "id": "var-07-rsi-21-period",
+        "label": "RSI(21) period",
+        "kind": "parameter",
+        "text": "On the 1 day chart, buy BTC when RSI(21) is under 30. Sell when RSI(14) is over 70. Check once per day at close.",
+        "symbol": "BTC"
+      },
+      "status": "error",
+      "netPct": null,
+      "annualisedPct": null,
+      "days": null,
+      "trades": null,
+      "refusalReason": null,
+      "error": "[timeout] Request timed out — request timed out after 90000ms"
+    },
+    {
+      "variation": {
+        "id": "var-08-asset-eth",
+        "label": "Asset: ETH",
+        "kind": "asset",
+        "text": "On the 1 day chart, buy ETH when RSI(14) is under 30. Sell when RSI(14) is over 70. Check once per day at close.",
+        "symbol": "ETH"
+      },
+      "status": "completed",
+      "decodeId": "7a00879e-db84-46e4-8003-71f6e518f143",
+      "confidence": "clear",
+      "netPct": -24.31,
+      "annualisedPct": -5.42,
+      "days": 1826,
+      "trades": 15,
+      "refusalReason": null,
+      "error": null
+    },
+    {
+      "variation": {
+        "id": "var-09-asset-sol",
+        "label": "Asset: SOL",
+        "kind": "asset",
+        "text": "On the 1 day chart, buy SOL when RSI(14) is under 30. Sell when RSI(14) is over 70. Check once per day at close.",
+        "symbol": "SOL"
+      },
+      "status": "completed",
+      "decodeId": "25e8efa5-d3b7-4302-b787-ff840fcbc7b2",
+      "confidence": "clear",
+      "netPct": -65.92,
+      "annualisedPct": -21.85,
+      "days": 1594,
+      "trades": 11,
+      "refusalReason": null,
+      "error": null
+    },
+    {
+      "variation": {
+        "id": "var-10-timeframe-1-hour",
+        "label": "Timeframe: 1 hour",
+        "kind": "timeframe",
+        "text": "On the 1 hour chart, buy BTC when RSI(14) is under 30. Sell when RSI(14) is over 70.",
+        "symbol": "BTC"
+      },
+      "status": "completed",
+      "decodeId": "69358463-4bad-4593-8675-5a44c7b3f9ea",
+      "confidence": "clear",
+      "netPct": -30.53,
+      "annualisedPct": -7.02,
+      "days": 1826,
+      "trades": 15,
+      "refusalReason": null,
+      "error": null
+    },
+    {
+      "variation": {
+        "id": "var-11-timeframe-4-hour",
+        "label": "Timeframe: 4 hour",
+        "kind": "timeframe",
+        "text": "On the 4 hour chart, buy BTC when RSI(14) is under 30. Sell when RSI(14) is over 70.",
+        "symbol": "BTC"
+      },
+      "status": "completed",
+      "decodeId": "58cca809-cbe7-438f-8bba-fcb1f8b048db",
+      "confidence": "clear",
+      "netPct": -30.53,
+      "annualisedPct": -7.02,
+      "days": 1826,
+      "trades": 15,
+      "refusalReason": null,
+      "error": null
+    },
+    {
+      "variation": {
+        "id": "var-12-timeframe-1-week",
+        "label": "Timeframe: 1 week",
+        "kind": "timeframe",
+        "text": "On the 1 week chart, buy BTC when RSI(14) is under 30. Sell when RSI(14) is over 70.",
+        "symbol": "BTC"
+      },
+      "status": "completed",
+      "decodeId": "068b1c7e-ef08-479c-b4bf-e5e9a756b84e",
+      "confidence": "clear",
+      "netPct": -30.53,
+      "annualisedPct": -7.02,
+      "days": 1826,
+      "trades": 15,
+      "refusalReason": null,
+      "error": null
+    }
+  ]
+}
