@@ -308,4 +308,38 @@ describe('digest', () => {
       },
     );
   });
+
+  it('skips writing to disk when persist is false', async () => {
+    const outDir = path.join(tmpdir(), `krexa-no-persist-${Date.now()}`);
+    const client = new KrexaClient({
+      apiKey: TEST_KEY,
+      maxRetries: 0,
+      fetch: async (input, init) => {
+        const url = String(input);
+        const method = (init?.method ?? 'GET').toUpperCase();
+        if (method === 'POST' && url.endsWith('/research')) {
+          return jsonResponse({ id: 'res_mem' });
+        }
+        return jsonResponse({
+          id: 'res_mem',
+          status: 'done',
+          result: { summary: 'In-memory only.', strategies: [] },
+        });
+      },
+    });
+
+    const { digest } = await runDigest({
+      topic: 'in-memory run',
+      venue: 'hyperliquid',
+      apiKey: TEST_KEY,
+      client,
+      outputDir: outDir,
+      persist: false,
+      sleep: async () => {},
+    });
+
+    assert.equal(digest.researchId, 'res_mem');
+    assert.equal(digest.summary, 'In-memory only.');
+    await assert.rejects(() => readFile(path.join(outDir, `${digest.date}.json`), 'utf8'));
+  });
 });

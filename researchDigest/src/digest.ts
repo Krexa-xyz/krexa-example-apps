@@ -53,6 +53,8 @@ export interface RunDigestOptions {
   maxPolls?: number;
   /** Output directory for YYYY-MM-DD.json. Default: "digests". */
   outputDir?: string;
+  /** Write digests/YYYY-MM-DD.json to disk. Default: true. Set false on read-only serverless runtimes. */
+  persist?: boolean;
   /** Override date string (YYYY-MM-DD). Defaults to today's UTC date. */
   date?: string;
   /** Injectable sleep for testing. */
@@ -372,9 +374,11 @@ export async function runDigest(options: RunDigestOptions): Promise<RunDigestRes
     date,
   };
 
-  await mkdir(outputDir, { recursive: true });
   const outputPath = path.join(outputDir, `${date}.json`);
-  await writeFile(outputPath, `${JSON.stringify(digest, null, 2)}\n`, 'utf8');
+  if (options.persist !== false) {
+    await mkdir(outputDir, { recursive: true });
+    await writeFile(outputPath, `${JSON.stringify(digest, null, 2)}\n`, 'utf8');
+  }
 
   return { digest, outputPath };
 }

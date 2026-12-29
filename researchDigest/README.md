@@ -64,6 +64,20 @@ To enable it:
 2. Add a repository secret named `KREXA_KEY` containing a **test key** (`kxp_test_...`).
 3. Ensure Actions has write permission to push the generated `digests/` files.
 
+## Deploy to Vercel (via GitHub)
+
+1. Push this project to a GitHub repository. (Double-check `.env` is **not** committed — it is already listed in `.gitignore`.)
+2. Go to [vercel.com/new](https://vercel.com/new) and import the GitHub repository.
+3. If `researchDigest` is a subfolder of the repo, set **Root Directory** to `researchDigest`. Leave the Framework Preset as **Next.js**.
+4. Under **Environment Variables**, add:
+   - `KREXA_KEY` = `kxp_test_...` (server-side only; never prefix with `NEXT_PUBLIC_`).
+5. Click **Deploy**.
+
+### Serverless notes
+- Vercel's runtime filesystem is read-only, so `POST /api/digest` automatically skips writing files to disk when `VERCEL` is set (`persist: false`) and returns the finished digest directly to the browser.
+- Saved digests committed to `digests/*.json` (for example by the daily GitHub Action) are automatically loaded and shown on the page.
+- `app/api/digest/route.ts` sets `maxDuration = 300` (5 min) because deep research runs typically take 1–2 minutes. Make sure your Vercel plan supports functions running longer than 60s if you trigger live runs directly from the web UI.
+
 ## Disclaimer
 
 Backtests use past prices and don't guarantee future results. Not financial advice.
