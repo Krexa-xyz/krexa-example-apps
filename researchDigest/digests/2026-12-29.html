@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BTC daily RSI mean reversion strategies — Research Digest (2026-12-29)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #15181c;
+      --muted: #5a6270;
+      --border: #dde2e9;
+      --ok-bg: #e6f4ea;
+      --ok-text: #1b6b3a;
+      --refused-bg: #fef3e2;
+      --refused-text: #8f4d00;
+      --err-bg: #fdecea;
+      --err-text: #9c1f1a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111317;
+        --surface: #1a1e25;
+        --text: #edf0f5;
+        --muted: #98a2b3;
+        --border: #2a313c;
+        --ok-bg: #143322;
+        --ok-text: #74d99f;
+        --refused-bg: #3b2a12;
+        --refused-text: #f6bd60;
+        --err-bg: #3a1919;
+        --err-text: #f58a84;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    header { margin-bottom: 1.5rem; }
+    .meta {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+    .summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .rule-index { color: var(--muted); font-weight: 600; }
+    .badge {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-refused { background: var(--refused-bg); color: var(--refused-text); }
+    .badge-error { background: var(--err-bg); color: var(--err-text); }
+    .rule-desc { margin: 0; font-weight: 500; }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin: 0;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .metrics dt { font-size: 0.75rem; color: var(--muted); }
+    .metrics dd { margin: 0.15rem 0 0; font-weight: 600; font-size: 1rem; }
+    .reason {
+      margin: 0;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .empty { color: var(--muted); }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="meta">2026-12-29 · Venue: hyperliquid · Run: 60645a11-348c-41e1-b858-de7f5e8d4153</div>
+      <h1>BTC daily RSI mean reversion strategies</h1>
+      <p class="summary">BTC flushed from 61,495 to 40,806 around Dec 5-7 2026, V-bounced 25% to 51,039, held a higher low at 42,489, and sits at ~49,016 — so the oversold RSI entry already fired and is not live today. The tradeable version is three small, stop-and-time-limited daily RSI(14) rules: an oversold scale-in long, a stricter crash-only filter, and a bear-regime overbought short. All web research failed with HTTP 402 errors, so every number here comes from the venue&#39;s own price history — treat the news/macro layer as unknown.</p>
+    </header>
+    <section class="grid" aria-label="Trading rules">
+    <article class="card">
+      <div class="card-header">
+        <span class="rule-index">Rule 1</span>
+        <span class="badge badge-ok">Backtested</span>
+      </div>
+      <p class="rule-desc">Compute RSI(14) on BTC daily closes. When a daily close prints RSI(14) below 30, go long 50% of the planned position at that close. Add the remaining 50% if either daily RSI(14) closes below 22, or price closes 8% below the first entry price — whichever comes first. Exit the whole position at the first of: daily RSI(14) closes above 55; price is +15% from the blended average entry; price is -12% from the blended average entry; or 30 calendar days have passed. Assume 2x leverage (10x allowed, 2x recommended).</p>
+      <dl class="metrics">
+          <div><dt>Net Return ($1,000 paper)</dt><dd>-17.28%</dd></div>
+          <div><dt>Trades</dt><dd>25</dd></div>
+        </dl>
+    </article>
+    <article class="card">
+      <div class="card-header">
+        <span class="rule-index">Rule 2</span>
+        <span class="badge badge-ok">Backtested</span>
+      </div>
+      <p class="rule-desc">Go long only when BOTH conditions hold on a BTC daily close: daily RSI(14) is below 30 AND the close is at least 15% below the highest close of the prior 20 days. Buy at that day&#39;s close — one entry, no adds. Exit at the first of: price +12% from entry; daily RSI(14) closes above 50; price -7% from entry; or 10 calendar days have passed. Assume 2x leverage.</p>
+      <dl class="metrics">
+          <div><dt>Net Return ($1,000 paper)</dt><dd>+6.31%</dd></div>
+          <div><dt>Trades</dt><dd>27</dd></div>
+        </dl>
+    </article>
+    <article class="card">
+      <div class="card-header">
+        <span class="rule-index">Rule 3</span>
+        <span class="badge badge-refused">Refused</span>
+      </div>
+      <p class="rule-desc">Regime filter first: only trade when BTC&#39;s 90-day change is negative. Then, when a daily close prints RSI(14) above 65, go short at that close. Exit at the first of: price 8% below entry (take profit); daily RSI(14) closes below 45; price 6% above entry (stop); or 12 calendar days have passed. Assume 2x leverage.</p>
+      <p class="reason"><strong>Refusal reason:</strong> This strategy does not carry the numbers our quick backtest needs, and we will not fill them in. The full backtest below tries to write code for the exact rule.</p>
+    </article>
+    </section>
+    <footer>Backtests use past prices and don't guarantee future results. Not financial advice.</footer>
+  </main>
+</body>
+</html>

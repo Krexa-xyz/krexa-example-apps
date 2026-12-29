@@ -1,0 +1,59 @@
+name: Daily Research Digest
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Research topic prompt'
+        required: false
+        default: 'BTC mean reversion strategies'
+      venue:
+        description: 'Target venue'
+        required: false
+        default: 'hyperliquid'
+
+permissions:
+  contents: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Run daily digest and render outputs
+        env:
+          KREXA_KEY: ${{ secrets.KREXA_KEY }}
+          TOPIC: ${{ github.event.inputs.topic || 'BTC mean reversion strategies' }}
+          VENUE: ${{ github.event.inputs.venue || 'hyperliquid' }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          npm run digest -- "$TOPIC" "$VENUE"
+          npm run render -- "digests/${DATE}.json"
+
+      - name: Commit new digest files
+        run: |
+          if [ -n "$(git status --porcelain digests)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add digests
+            git commit -m "chore: add daily digest $(date -u +%Y-%m-%d)"
+            git push
+          else
+            echo "No new digest files to commit."
+          fi
