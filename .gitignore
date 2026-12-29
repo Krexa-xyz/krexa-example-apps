@@ -1,0 +1,8 @@
+# Ignore all dotfiles and dotfolders everywhere
+.*
+
+# Keep essential repo dotfiles tracked
+!.gitignore
+!.env.example
+!.github/
+!.github/**
