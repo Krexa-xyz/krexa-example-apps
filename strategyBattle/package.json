@@ -1,0 +1,29 @@
+{
+  "name": "strategy-battle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "typecheck": "tsc -p tsconfig.cli.json --noEmit",
+    "test": "npm run build:cli && node --test dist/src/judge.test.js"
+  },
+  "dependencies": {
+    "@krexa-xyz/sdk": "^0.1.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.7.2"
+  }
+}

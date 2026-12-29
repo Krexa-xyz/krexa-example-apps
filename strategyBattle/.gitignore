@@ -1,0 +1,9 @@
+.env
+.env.local
+node_modules
+dist
+.next
+next-env.d.ts
+data
+.vercel
+.env*

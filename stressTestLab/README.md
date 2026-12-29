@@ -48,6 +48,18 @@ npm run dev
 - Exact `run` payload schema returned by `GET /deep-backtest/:decodeId?venue=` (typed as `Loose` in `@krexa-xyz/sdk@0.1.0`).
 - Allowed `venue` enum values (typed as `string` in the SDK).
 
+## Deploy to Vercel
+
+1. Push `stressTestLab` to GitHub (`.env` and `results/` are gitignored).
+2. Import the repo at [vercel.com/new](https://vercel.com/new) and set **Root Directory** to **`stressTestLab`**.
+3. Keep Framework Preset as **Next.js**.
+4. Add Environment Variable **`KREXA_KEY`** = `kxp_test_...` (server-side only; never prefix with `NEXT_PUBLIC_`).
+5. Click **Deploy**.
+
+Notes:
+- Vercel's filesystem is read-only, so `POST /api/stress-test` sets `persist: !Boolean(process.env.VERCEL)` and streams results directly to the browser.
+- `app/api/stress-test/route.ts` sets `maxDuration = 300` so multi-variation runs have room to finish.
+
 ## Disclaimer
 
 Backtests use past prices and don't guarantee future results. Not financial advice.
