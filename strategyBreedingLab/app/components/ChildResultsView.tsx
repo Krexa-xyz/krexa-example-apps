@@ -52,7 +52,6 @@ export function ChildResultsView() {
   return (
     <>
       <section className="bl-breed-pulse">
-        <span className="bl-mono">Step 3 · Child Results · Gen {child.generation}</span>
         <h1 className="bl-title">{child.name}</h1>
         <p className="bl-lead">{child.ruleText}</p>
       </section>
@@ -65,7 +64,7 @@ export function ChildResultsView() {
       </div>
 
       <section className="bl-bench bl-breed-pulse">
-        <div className="bl-dna-strip">
+        <div className="bl-dna-strip bl-dna-strip-lg bl-breed-band-reveal" aria-hidden="true">
           <span className="bl-band bl-band-entry" />
           <span className="bl-band bl-band-exit" />
           <span className="bl-band bl-band-filter" />

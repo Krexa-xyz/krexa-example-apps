@@ -276,7 +276,6 @@ export function GeneMixerView() {
   return (
     <>
       <section>
-        <span className="bl-mono">Step 2 · Gene Mixer</span>
         <h1 className="bl-title">Splice {parentA.name} × {parentB.name}</h1>
         <p className="bl-lead">
           Choose which part the child inherits from Parent A, Parent B, or a custom edit. Review the
@@ -296,6 +295,46 @@ export function GeneMixerView() {
           {error}
         </div>
       ) : null}
+
+      <section className={`bl-fusion-bar ${decoding || breeding ? 'bl-fusion-active' : ''}`} aria-live="polite">
+        <div className="bl-row-between">
+          <span className="bl-mono">
+            {decoding
+              ? 'Decoding combined DNA strand…'
+              : breeding
+                ? 'Splicing & testing child against both parents…'
+                : 'Child DNA preview'}
+          </span>
+          <span className="bl-hint">Each color shows one rule part and its donor</span>
+        </div>
+        <div className="bl-fusion-slots">
+          {GENE_META.map((g) => (
+            <div key={`fuse-${g.key}`} className="bl-fusion-chip">
+              <span
+                className={`bl-band ${
+                  g.key === 'entry'
+                    ? 'bl-band-entry'
+                    : g.key === 'exit'
+                      ? 'bl-band-exit'
+                      : g.key === 'filter'
+                        ? 'bl-band-filter'
+                        : splicedGenes.risk
+                          ? 'bl-band-risk'
+                          : 'bl-band-empty'
+                }`}
+              />
+              <strong>{g.key.toUpperCase()}</strong>
+              <span className="bl-hint">
+                {sources[g.key] === 'A'
+                  ? `From ${parentA.code}`
+                  : sources[g.key] === 'B'
+                    ? `From ${parentB.code}`
+                    : 'Custom'}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="bl-bench">
         <div className="bl-field">
@@ -317,6 +356,7 @@ export function GeneMixerView() {
             <div className="bl-gene-choices">
               <button
                 type="button"
+                aria-pressed={sources[g.key] === 'A'}
                 className={`bl-specimen-btn ${sources[g.key] === 'A' ? 'bl-specimen-active-a' : ''}`}
                 disabled={breeding || decoding}
                 onClick={() => {
@@ -330,6 +370,7 @@ export function GeneMixerView() {
               </button>
               <button
                 type="button"
+                aria-pressed={sources[g.key] === 'B'}
                 className={`bl-specimen-btn ${sources[g.key] === 'B' ? 'bl-specimen-active-b' : ''}`}
                 disabled={breeding || decoding}
                 onClick={() => {
@@ -343,6 +384,7 @@ export function GeneMixerView() {
               </button>
               <button
                 type="button"
+                aria-pressed={sources[g.key] === 'custom'}
                 className={`bl-specimen-btn ${sources[g.key] === 'custom' ? 'bl-specimen-active-a' : ''}`}
                 disabled={breeding || decoding}
                 onClick={() => {
@@ -375,7 +417,7 @@ export function GeneMixerView() {
         {validationErrors.length > 0 ? (
           <div className="bl-error" role="alert">
             <strong>Conflicting or missing parts rejected:</strong>
-            <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.2rem' }}>
+            <ul className="bl-error-list">
               {validationErrors.map((msg) => (
                 <li key={msg}>{msg}</li>
               ))}
@@ -408,7 +450,7 @@ export function GeneMixerView() {
             className={`bl-decode-card ${decodePreview.backtestable ? '' : 'bl-decode-card-refused'}`}
             role="status"
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <div className="bl-row-between">
               <strong>
                 {decodePreview.backtestable ? 'Decoded & ready to backtest' : 'Krexa rejected this rule'}
               </strong>

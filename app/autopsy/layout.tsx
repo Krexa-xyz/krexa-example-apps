@@ -9,7 +9,7 @@ export default function AutopsyLayout({ children }: { children: React.ReactNode 
             <a href="/autopsy" className="au-brand">
               Strategy <span>Autopsy</span>
             </a>
-            <span className="au-type">Case File · Evidence, Not Certainty</span>
+            <span className="au-type">Forensic Broadsheet · Evidence Only</span>
           </div>
           <nav className="au-nav" aria-label="Primary">
             <a href="/autopsy">Open Case</a>

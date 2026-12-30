@@ -92,7 +92,6 @@ export function FinalExamView() {
   return (
     <>
       <section>
-        <span className="bl-mono">Step 5 · Out-of-Sample Final Exam</span>
         <h1 className="bl-title">Held-back {EXAM_WINDOW.from} → {EXAM_WINDOW.to} Exam</h1>
         <p className="bl-lead">
           Each family tree gets <strong>one Final Exam</strong> on the unseen 2026 period. Pick one
@@ -162,8 +161,8 @@ export function FinalExamView() {
           ) : null}
 
           {exam && treeExamSpecimen ? (
-            <div className="bl-bench" style={{ background: 'var(--bench)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <div className="bl-bench bl-sub-bench bl-breed-pulse">
+              <div className="bl-row-between">
                 <strong>Result: {treeExamSpecimen.name}</strong>
                 <div className="bl-actions">
                   {tooFewTrades ? (

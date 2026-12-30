@@ -117,11 +117,10 @@ export default function HubPage() {
         <main className="hub-main">
           <section className="hub-intro">
             <h1 className="hub-title">
-              Ten example apps on <span>one site.</span>
+              How krexa is used by the devs
             </h1>
             <p className="hub-lead">
-              Preview each frontpage, see what it does, and jump straight in. Every app uses pretend
-              capital and test keys only — no live trading.
+              From chat to research and all the way to strategy testing,see how krexa api integrates with different websites,Create your own trading assistant using krexa
             </p>
           </section>
 

@@ -7,9 +7,15 @@ export default function BreedingLayout({ children }: { children: React.ReactNode
         <header className="bl-header">
           <div className="bl-header-top">
             <a href="/breeding" className="bl-brand">
+              <span className="bl-dna-dot" aria-hidden="true">
+                <i className="bl-band-entry" />
+                <i className="bl-band-exit" />
+                <i className="bl-band-filter" />
+                <i className="bl-band-risk" />
+              </span>
               Strategy <span>Breeding Lab</span>
             </a>
-            <span className="bl-badge">Genetics Bench · Practice Only</span>
+            <span className="bl-badge bl-badge-neutral">Practice Only</span>
           </div>
           <nav className="bl-nav" aria-label="Primary">
             <a href="/breeding">Parent Picker</a>

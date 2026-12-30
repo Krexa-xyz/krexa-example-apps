@@ -101,7 +101,6 @@ export function ParentPickerView() {
   return (
     <>
       <section>
-        <span className="bl-mono">Step 1 · Parent Picker</span>
         <h1 className="bl-title">Select two parents to breed.</h1>
         <p className="bl-lead">
           Each rule is written in separate parts — entry, exit, filter, and optional risk — so you
@@ -121,15 +120,14 @@ export function ParentPickerView() {
       </div>
 
       <section className="bl-bench">
-        <div className="bl-actions" style={{ justifyContent: 'space-between' }}>
+        <div className="bl-row-between">
           <div className="bl-actions">
             <label htmlFor="bl-symbol" className="bl-mono">
               Locked asset:
             </label>
             <select
               id="bl-symbol"
-              className="bl-select"
-              style={{ width: 'auto' }}
+              className="bl-select bl-select-inline"
               value={symbol}
               onChange={(e) => setSymbol(e.target.value as VerifiedSymbol)}
             >
@@ -145,8 +143,7 @@ export function ParentPickerView() {
             </label>
             <select
               id="bl-capital"
-              className="bl-select"
-              style={{ width: 'auto' }}
+              className="bl-select bl-select-inline"
               value={capital}
               onChange={(e) => setCapital(Number(e.target.value))}
             >
@@ -174,7 +171,7 @@ export function ParentPickerView() {
         {formNotice ? <div className="bl-notice">{formNotice}</div> : null}
 
         {showCustomForm ? (
-          <form className="bl-bench" style={{ background: 'var(--bench)' }} onSubmit={addCustomParent}>
+          <form className="bl-bench bl-sub-bench" onSubmit={addCustomParent}>
             <span className="bl-mono">New Gen 0 Parent (separate parts)</span>
             <div className="bl-field">
               <label htmlFor="new-parent-name" className="bl-mono">
@@ -243,7 +240,7 @@ export function ParentPickerView() {
             {formErrors.length > 0 ? (
               <div className="bl-error" role="alert">
                 <strong>Cannot add rule — fix missing or conflicting parts:</strong>
-                <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.2rem' }}>
+                <ul className="bl-error-list">
                   {formErrors.map((err) => (
                     <li key={err}>{err}</li>
                   ))}
@@ -264,18 +261,19 @@ export function ParentPickerView() {
 
         <div className="bl-pair-grid">
           <div>
-            <span className="bl-mono" style={{ display: 'block', marginBottom: '0.5rem' }}>
+            <span className="bl-mono bl-label-block">
               Parent A (teal donor)
             </span>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+            <div className="bl-stack">
               {specimens.map((sp) => (
                 <button
                   key={`a-${sp.id}`}
                   type="button"
+                  aria-pressed={parentAId === sp.id}
                   className={`bl-specimen-btn ${parentAId === sp.id ? 'bl-specimen-active-a' : ''}`}
                   onClick={() => setParentAId(sp.id)}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+                  <div className="bl-row-between">
                     <strong>{sp.name}</strong>
                     <span className="bl-badge bl-badge-neutral">
                       Gen {sp.generation}
@@ -297,18 +295,19 @@ export function ParentPickerView() {
           </div>
 
           <div>
-            <span className="bl-mono" style={{ display: 'block', marginBottom: '0.5rem' }}>
+            <span className="bl-mono bl-label-block">
               Parent B (cobalt donor)
             </span>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+            <div className="bl-stack">
               {specimens.map((sp) => (
                 <button
                   key={`b-${sp.id}`}
                   type="button"
+                  aria-pressed={parentBId === sp.id}
                   className={`bl-specimen-btn ${parentBId === sp.id ? 'bl-specimen-active-b' : ''}`}
                   onClick={() => setParentBId(sp.id)}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+                  <div className="bl-row-between">
                     <strong>{sp.name}</strong>
                     <span className="bl-badge bl-badge-neutral">
                       Gen {sp.generation}
