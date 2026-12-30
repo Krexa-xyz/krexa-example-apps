@@ -1,0 +1,736 @@
+/* Lookalike Finder — Naturalist's Field Guide Design System */
+/* Herbarium parchment, double-ruled specimen plates, serif headings, small-caps labels & muted botanical hues. */
+/* Scoped strictly under .lf-body so tokens never leak to sibling apps. */
+
+.lf-body {
+  --parchment: #f4f1ea;
+  --plate: #faf8f3;
+  --wash-sage: #e8eee6;
+  --wash-ochre: #f5eedb;
+  --wash-rust: #f4e5e1;
+
+  --ink: #242923;
+  --ink-hover: #363d34;
+  --ink-muted: #555c51;
+  --rule: rgba(36, 41, 35, 0.18);
+  --rule-strong: rgba(36, 41, 35, 0.36);
+
+  --sage: #3f5742;
+  --ochre: #87652c;
+  --rust: #824034;
+
+  --bg-disabled: #e4e0d5;
+  --ink-disabled: #656960;
+
+  color-scheme: light;
+  scrollbar-color: rgba(36, 41, 35, 0.35) var(--parchment);
+
+  min-height: 100vh;
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lf-body *,
+.lf-body *::before,
+.lf-body *::after {
+  box-sizing: border-box;
+}
+
+.lf-body ::selection {
+  background: var(--wash-ochre);
+  color: var(--ink);
+}
+
+.lf-body a:focus-visible,
+.lf-body button:focus-visible,
+.lf-body input:focus-visible,
+.lf-body select:focus-visible,
+.lf-body textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.lf-body code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.86em;
+  background: rgba(36, 41, 35, 0.06);
+  padding: 0.06rem 0.28rem;
+}
+
+.lf-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.lf-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+  padding: 1.2rem 0 0.9rem;
+  border-bottom: 1px solid var(--rule-strong);
+  box-shadow: 0 3px 0 var(--parchment), 0 4px 0 var(--rule);
+}
+
+.lf-brand {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.lf-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  align-items: center;
+}
+
+.lf-nav a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+}
+
+.lf-nav a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.lf-main {
+  flex: 1;
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* Small-caps field-guide labels */
+.lf-sc {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-caps: all-small-caps;
+  color: var(--ink-muted);
+}
+
+/* Intro */
+.lf-intro {
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.lf-title {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.lf-lead {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.lf-note-strip {
+  margin: 0.2rem 0 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--rule);
+  background: var(--wash-ochre);
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.lf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  align-items: center;
+}
+
+/* Action bar */
+.lf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.lf-actions-spaced {
+  margin-top: 0.5rem;
+}
+
+.lf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--plate);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lf-btn:hover:not(:disabled) {
+  background: var(--ink-hover);
+}
+
+.lf-btn:disabled {
+  background: var(--bg-disabled);
+  border-color: var(--rule-strong);
+  color: var(--ink-disabled);
+  cursor: not-allowed;
+}
+
+.lf-btn-ghost {
+  background: var(--plate);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+}
+
+.lf-btn-ghost:hover:not(:disabled) {
+  background: var(--wash-sage);
+}
+
+/* Catalogue index table — fine ruled field index, no dashboard tiles */
+.lf-index {
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--plate);
+}
+
+.lf-index-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem 1.25rem;
+  padding: 1.05rem 1.15rem;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: inherit;
+  align-items: baseline;
+  transition: background-color 140ms ease;
+}
+
+.lf-index-row:last-child {
+  border-bottom: none;
+}
+
+.lf-index-row:hover {
+  background: var(--wash-sage);
+}
+
+.lf-index-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.7rem;
+}
+
+.lf-plate-no {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-species-name {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+.lf-species-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.lf-species-link:hover {
+  border-bottom-color: var(--ink);
+}
+
+.lf-species-latin {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.lf-index-summary {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.lf-index-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  align-items: center;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status stamps */
+.lf-stamp {
+  display: inline-block;
+  padding: 0.14rem 0.48rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+
+.lf-stamp-sage {
+  background: var(--wash-sage);
+  color: var(--sage);
+}
+
+.lf-stamp-ochre {
+  background: var(--wash-ochre);
+  color: var(--ochre);
+}
+
+.lf-stamp-rust {
+  background: var(--wash-rust);
+  color: var(--rust);
+}
+
+.lf-stamp-neutral {
+  background: var(--parchment);
+  color: var(--ink-muted);
+  border-color: var(--rule-strong);
+}
+
+/* Double-ruled Specimen Plate */
+.lf-plate {
+  background: var(--plate);
+  border: 1px solid var(--rule-strong);
+  outline: 1px solid var(--rule);
+  outline-offset: -6px;
+  padding: 1.75rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lf-plate-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.lf-plate-title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.lf-plate-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.lf-rule-quote {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  background: var(--parchment);
+  border: 1px solid var(--rule);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.lf-habits-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.lf-habits-list dt {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-caps: all-small-caps;
+  color: var(--ink-muted);
+}
+
+.lf-habits-list dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+/* Metrics ledger */
+.lf-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem 1.25rem;
+  padding: 0.85rem 0;
+}
+
+.lf-metric span {
+  display: block;
+  font-size: 0.76rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.lf-metric strong {
+  font-family: var(--font-mono), monospace;
+  font-size: 1.22rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.lf-curve-wrap {
+  padding: 0.75rem;
+  background: var(--parchment);
+  border: 1px solid var(--rule);
+}
+
+.lf-curve-svg {
+  display: block;
+  width: 100%;
+  height: 150px;
+}
+
+.lf-curve-baseline {
+  stroke: var(--rule-strong);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+.lf-curve-line {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.lf-curve-caption {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Error / Notice */
+.lf-error {
+  padding: 0.8rem 1rem;
+  background: var(--wash-rust);
+  border: 1px solid var(--rust);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.lf-retry-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+/* Compare screen */
+.lf-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.lf-results-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lf-lb-list {
+  background: var(--plate);
+  border: 1px solid var(--rule-strong);
+  max-height: 540px;
+  overflow-y: auto;
+}
+
+.lf-lb-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem 0.95rem;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lf-lb-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.lf-lb-btn:last-child {
+  border-bottom: none;
+}
+
+.lf-lb-btn:hover {
+  background: var(--wash-sage);
+}
+
+.lf-lb-btn-active {
+  background: var(--wash-ochre);
+  font-weight: 600;
+}
+
+.lf-lb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.lf-lb-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.75rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-match-card {
+  background: var(--plate);
+  border: 1px solid var(--rule-strong);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lf-match-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
+}
+
+.lf-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lf-compare-table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-compare-table th,
+.lf-compare-table td {
+  padding: 0.48rem 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.lf-compare-table th {
+  font-size: 0.74rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.lf-compare-table td.num {
+  font-family: var(--font-mono), monospace;
+}
+
+.lf-match-notes {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* Add-your-own-guess form */
+.lf-form {
+  background: var(--plate);
+  border: 1px solid var(--rule-strong);
+  outline: 1px solid var(--rule);
+  outline-offset: -6px;
+  padding: 1.6rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 720px;
+}
+
+.lf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.lf-field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-caps: all-small-caps;
+  color: var(--ink);
+}
+
+.lf-input,
+.lf-select,
+.lf-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.95rem;
+}
+
+.lf-textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.lf-field-hint {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Back link */
+.lf-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  width: fit-content;
+}
+
+.lf-back:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* Footer */
+.lf-footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-strong);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.lf-footer strong {
+  font-family: var(--font-serif), Georgia, serif;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+/* Larger viewports */
+@media (min-width: 720px) {
+  .lf-shell {
+    padding: 0 2rem 4.5rem;
+  }
+  .lf-index-row {
+    grid-template-columns: 1.6fr 1fr;
+  }
+  .lf-index-meta {
+    justify-content: flex-end;
+  }
+  .lf-habits-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .lf-ledger {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .lf-plate {
+    padding: 2.25rem 2.2rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .lf-compare-grid {
+    grid-template-columns: 0.9fr 1.35fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-index-row {
+    transition: none;
+  }
+}

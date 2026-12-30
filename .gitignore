@@ -6,3 +6,10 @@
 !.env.example
 !.github/
 !.github/**
+.vercel
+.env*
+
+node_modules/
+.next/
+out/
+tsconfig.tsbuildinfo
