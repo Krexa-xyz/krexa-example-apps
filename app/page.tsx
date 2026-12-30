@@ -65,6 +65,22 @@ const EXAMPLES = [
     points: ['Seeded hidden-future rounds', 'Countdown ring, streak & SFX', 'Full Krexa backtest on final screen'],
     cta: 'Play You vs Krexa →',
   },
+  {
+    href: '/autopsy',
+    name: 'Strategy Autopsy',
+    description:
+      'A detective’s case file that investigates why a trading rule struggled using real risk flags, cost drag, drawdowns, and retests.',
+    points: ['Real Krexa exhibits & monthly P&L', 'Cross-symbol & window experiments', 'Evidence, not certainty'],
+    cta: 'Open Strategy Autopsy →',
+  },
+  {
+    href: '/breeding',
+    name: 'Strategy Breeding Lab',
+    description:
+      'A bright genetics lab where you combine two plain-English trading rules into a child rule, test it on past prices, and grow a family tree.',
+    points: ['DNA-banded gene mixer (entry, exit, filter, risk)', 'Zoomable petri-dish family tree', 'Held-back 2026 final exam'],
+    cta: 'Open Breeding Lab →',
+  },
 ];
 
 const EXTERNAL_LINKS = [
@@ -101,7 +117,7 @@ export default function HubPage() {
         <main className="hub-main">
           <section className="hub-intro">
             <h1 className="hub-title">
-              Eight example apps on <span>one site.</span>
+              Ten example apps on <span>one site.</span>
             </h1>
             <p className="hub-lead">
               Preview each frontpage, see what it does, and jump straight in. Every app uses pretend

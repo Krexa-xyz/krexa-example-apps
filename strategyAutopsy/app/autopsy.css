@@ -1,0 +1,496 @@
+/* Strategy Autopsy — Detective's Case File Design System */
+/* Manila folders, typewriter labels, evidence tags, pinned buff notes & red-ink annotations. */
+/* Scoped strictly under .au-body so tokens never leak to sibling apps. */
+
+.au-body {
+  --manila: #e8dfc8;
+  --sheet: #f9f6ee;
+  --note: #f7e8a4;
+  --ink: #1f1d1a;
+  --ink-muted: #575148;
+  --rule: rgba(31, 29, 26, 0.22);
+  --rule-strong: #1f1d1a;
+  --red: #b3261e;
+  --red-wash: rgba(179, 38, 30, 0.08);
+  --ok: #2e5d3a;
+  --ok-wash: #e2eee4;
+  --disabled-bg: #dcd4c0;
+  --disabled-ink: #665f54;
+
+  color-scheme: light;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--manila);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.au-body *,
+.au-body *::before,
+.au-body *::after {
+  box-sizing: border-box;
+}
+
+.au-body ::selection {
+  background: var(--note);
+  color: var(--ink);
+}
+
+.au-body a:focus-visible,
+.au-body button:focus-visible,
+.au-body input:focus-visible,
+.au-body select:focus-visible,
+.au-body textarea:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.au-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 1rem 4.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Folder Header */
+.au-header {
+  padding: 1.1rem 0 0;
+  border-bottom: 2px solid var(--rule-strong);
+}
+
+.au-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  padding-bottom: 0.65rem;
+}
+
+.au-brand {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.au-brand span {
+  color: var(--red);
+}
+
+.au-type {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.au-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+}
+
+.au-nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.2rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.au-nav a:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+
+.au-main {
+  flex: 1;
+  padding-top: 1.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.au-title {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.au-lead {
+  margin: 0.5rem 0 0;
+  max-width: 66ch;
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+}
+
+/* Case Folder Card */
+.au-folder {
+  background: var(--sheet);
+  border: 1.5px solid var(--rule-strong);
+  box-shadow: 4px 5px 0 rgba(31, 29, 26, 0.12);
+  padding: 1.5rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.au-folder-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed var(--rule-strong);
+}
+
+.au-exhibit-tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--red);
+}
+
+.au-stamp {
+  display: inline-block;
+  padding: 0.14rem 0.5rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1.5px solid currentColor;
+}
+
+.au-stamp-red {
+  color: var(--red);
+  background: var(--red-wash);
+}
+
+.au-stamp-ok {
+  color: var(--ok);
+  background: var(--ok-wash);
+}
+
+.au-stamp-muted {
+  color: var(--ink-muted);
+  background: var(--manila);
+  border-color: var(--rule);
+}
+
+/* Pinned buff note */
+.au-note {
+  padding: 0.85rem 1rem;
+  background: var(--note);
+  border: 1px solid rgba(31, 29, 26, 0.25);
+  box-shadow: 2px 3px 0 rgba(31, 29, 26, 0.12);
+  font-size: 0.9rem;
+}
+
+.au-error {
+  padding: 0.85rem 1rem;
+  background: var(--red-wash);
+  border: 1.5px solid var(--red);
+  font-size: 0.92rem;
+}
+
+/* Evidence grid */
+.au-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem 1.25rem;
+}
+
+.au-metric span {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.au-metric strong {
+  font-family: var(--font-mono), monospace;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.au-red-text {
+  color: var(--red);
+}
+
+.au-curve-svg {
+  display: block;
+  width: 100%;
+  height: 145px;
+  background: var(--manila);
+  border: 1px solid var(--rule);
+}
+
+.au-curve-line {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+/* Risk list */
+.au-risk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.au-risk-item {
+  padding: 0.8rem 0.95rem;
+  background: var(--manila);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.au-risk-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+}
+
+/* Monthly strip */
+.au-months {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 0.45rem;
+}
+
+.au-month-cell {
+  padding: 0.4rem 0.45rem;
+  border: 1px solid var(--rule);
+  background: var(--manila);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.au-month-neg {
+  background: var(--red-wash);
+  border-color: var(--red);
+}
+
+.au-month-pos {
+  background: var(--ok-wash);
+  border-color: var(--ok);
+}
+
+/* Forms & buttons */
+.au-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.au-field label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.au-input,
+.au-select,
+.au-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--manila);
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.95rem;
+}
+
+.au-textarea {
+  min-height: 112px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.au-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.au-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--sheet);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.au-btn-red {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--sheet);
+}
+
+.au-btn-ghost {
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.au-btn:disabled {
+  background: var(--disabled-bg);
+  border-color: var(--rule);
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.au-hint {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Table */
+.au-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--rule-strong);
+  background: var(--sheet);
+}
+
+.au-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.au-table th,
+.au-table td {
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.au-table th {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  background: var(--manila);
+}
+
+.au-table td.num {
+  font-family: var(--font-mono), monospace;
+}
+
+.au-footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--rule-strong);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.au-footer strong {
+  font-family: var(--font-serif), Georgia, serif;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+@media (min-width: 720px) {
+  .au-shell {
+    padding: 0 2rem 4.5rem;
+  }
+  .au-ledger {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---- Critique, Clarify, Audit & Polish additions ---- */
+.au-plain-summary {
+  margin: 0;
+  padding: 0.75rem 0.95rem;
+  background: var(--manila);
+  border: 1px solid var(--rule);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.au-curve-caption {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.au-list {
+  margin: 0.35rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.92rem;
+}
+
+.au-wrap {
+  overflow-wrap: anywhere;
+}
+
+.au-metric small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+  margin-top: 0.15rem;
+}
+
+.au-note {
+  overflow-wrap: anywhere;
+}
+
+.au-error {
+  overflow-wrap: anywhere;
+}
