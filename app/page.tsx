@@ -57,6 +57,14 @@ const EXAMPLES = [
     points: ['Real mood thresholds & resting state', 'Diary of real checks & trades', '5-pet cap with waiting list'],
     cta: 'Open Strategy Pet →',
   },
+  {
+    href: '/you-vs-krexa',
+    name: 'You vs Krexa',
+    description:
+      'A 9:16 dark arcade game where you race a 10-second clock to call Buy, Hold, or Sell before the hidden future move is revealed.',
+    points: ['Seeded hidden-future rounds', 'Countdown ring, streak & SFX', 'Full Krexa backtest on final screen'],
+    cta: 'Play You vs Krexa →',
+  },
 ];
 
 const EXTERNAL_LINKS = [
@@ -93,7 +101,7 @@ export default function HubPage() {
         <main className="hub-main">
           <section className="hub-intro">
             <h1 className="hub-title">
-              Seven example apps on <span>one site.</span>
+              Eight example apps on <span>one site.</span>
             </h1>
             <p className="hub-lead">
               Preview each frontpage, see what it does, and jump straight in. Every app uses pretend

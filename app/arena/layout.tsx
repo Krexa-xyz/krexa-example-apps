@@ -12,12 +12,11 @@ export default function ArenaLayout({ children }: { children: React.ReactNode })
             <span className="ar-edition-meta">Weekly Editorial Edition · Practice Only</span>
           </div>
           <nav className="ar-nav" aria-label="Primary">
-            <a href="/arena">Current Issue</a>
-            <a href="/arena/submit">Submit</a>
-            <a href="/arena/vote">Blind Voting</a>
+            <a href="/arena">Top Strategies</a>
+            <a href="/arena/submit">Suggest a Strategy</a>
+            <a href="/arena/vote">Blind Ballot</a>
             <a href="/arena/results">Results</a>
             <a href="/arena/issues">Past Issues</a>
-            <a href="/arena/admin">Admin</a>
             <a href="/">All Examples</a>
           </nav>
         </header>

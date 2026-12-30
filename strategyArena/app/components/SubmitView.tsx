@@ -28,7 +28,7 @@ export function SubmitView() {
     })
       .then((r) => r.json())
       .then((j: IssuesApiResponse) => setData(j))
-      .catch(() => setError('Could not load the active issue.'));
+      .catch(() => setError('Could not load the active round.'));
   }, []);
 
   const current = data?.current ?? null;
@@ -58,14 +58,14 @@ export function SubmitView() {
         entry?: { refused?: boolean; netPct?: number | null; trades?: number | null; refusedReason?: string | null };
       };
       if (!res.ok) {
-        setError(json.error ?? 'Could not submit your rule.');
+        setError(json.error ?? 'Could not submit your strategy suggestion.');
         return;
       }
       if (json.entry?.refused) {
-        setSuccessMsg(`Filed (refused by backtester): ${json.entry.refusedReason ?? 'Rule incomplete.'}`);
+        setSuccessMsg(`Added (refused by backtester): ${json.entry.refusedReason ?? 'Rule incomplete.'}`);
       } else {
         setSuccessMsg(
-          `Entry filed! Net ${fmtPct(json.entry?.netPct)} across ${json.entry?.trades ?? 0} trades. Your alias stays hidden until results.`,
+          `Strategy added to the live ballot! Net ${fmtPct(json.entry?.netPct)} across ${json.entry?.trades ?? 0} trades.`,
         );
       }
       setHeadline('');
@@ -81,12 +81,12 @@ export function SubmitView() {
     <>
       <section>
         <span className="ar-kicker">
-          {current ? `Issue ${fmtIssueNo(current.issue.issueNo)} · Submit` : 'Submit'}
+          {current ? `Issue ${fmtIssueNo(current.issue.issueNo)} · Suggest a Strategy` : 'Suggest'}
         </span>
-        <h1 className="ar-headline">Submit your plain-English rule.</h1>
+        <h1 className="ar-headline">Suggest a new strategy for voting.</h1>
         <p className="ar-lead">
-          One entry per user per round. Your rule is decoded once and backtested under the locked
-          issue settings so every entrant faces identical conditions.
+          Write your trading rule in plain English. Krexa tests it on the exact same coin, dates,
+          and $1,000 pretend money, then puts it right onto the ballot alongside the top strategies.
         </p>
       </section>
 
@@ -102,7 +102,7 @@ export function SubmitView() {
             <strong>Capital:</strong> ${current.issue.capitalUsd.toLocaleString()}
           </span>
           <span>
-            <strong>Seats:</strong> {current.entryCount}/{current.issue.maxEntries}
+            <strong>Strategies:</strong> {current.entryCount}/{current.issue.maxEntries}
           </span>
         </div>
       ) : null}
@@ -116,26 +116,26 @@ export function SubmitView() {
       {successMsg ? (
         <div className="ar-notice" role="status">
           <strong>{successMsg}</strong>{' '}
-          <a href="/arena">View current issue →</a>
+          <a href="/arena">Back to strategies &amp; vote →</a>
         </div>
       ) : null}
 
       {!current ? (
+        <div className="ar-notice">Loading current round…</div>
+      ) : current.issue.status === 'results' ? (
         <div className="ar-notice">
-          No open issue yet. Ask the admin to create Issue No. 01 in <a href="/arena/admin">Admin</a>.
-        </div>
-      ) : current.issue.status !== 'submit' ? (
-        <div className="ar-notice">
-          Submissions are closed for this issue (current phase: <strong>{current.issue.status}</strong>).
+          This round has ended and results are published.{' '}
+          <a href="/arena/results">View results →</a>
         </div>
       ) : alreadySubmitted ? (
         <div className="ar-notice">
-          You have already filed your one entry for this round. Return when blind voting opens!
+          You have already suggested a strategy for this round.{' '}
+          <a href="/arena">Vote on the other strategies →</a>
         </div>
       ) : (
         <form className="ar-form" onSubmit={handleSubmit}>
           <div className="ar-field">
-            <label htmlFor="ar-headline">Editorial headline ({headline.length}/{MAX_HEADLINE_LENGTH})</label>
+            <label htmlFor="ar-headline">Strategy headline ({headline.length}/{MAX_HEADLINE_LENGTH})</label>
             <input
               id="ar-headline"
               className="ar-input"
@@ -150,7 +150,7 @@ export function SubmitView() {
 
           <div className="ar-field">
             <label htmlFor="ar-alias">
-              Author alias — hidden until results ({authorAlias.length}/{MAX_ALIAS_LENGTH})
+              Your nickname — hidden during voting ({authorAlias.length}/{MAX_ALIAS_LENGTH})
             </label>
             <input
               id="ar-alias"
@@ -177,17 +177,17 @@ export function SubmitView() {
               disabled={submitting}
             />
             <p className="ar-hint">
-              To qualify for voting and awards, the rule must backtest cleanly with at least 5
+              To qualify for votes and awards, your rule needs a valid backtest with at least 5
               trades.
             </p>
           </div>
 
           <div className="ar-actions">
             <button type="submit" className="ar-btn ar-btn-spot" disabled={submitting}>
-              {submitting ? 'Decoding & backtesting…' : 'Submit & backtest entry'}
+              {submitting ? 'Testing & adding to ballot…' : 'Test & add to voting ballot'}
             </button>
             <a href="/arena" className="ar-btn ar-btn-ghost">
-              Back to issue
+              Back to strategies
             </a>
           </div>
         </form>

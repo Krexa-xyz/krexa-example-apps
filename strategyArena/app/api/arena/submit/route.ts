@@ -102,7 +102,7 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  if (issue.status !== 'submit') {
+  if (issue.status !== 'submit' && issue.status !== 'voting') {
     return NextResponse.json(
       { error: `Submissions are closed for Issue No. ${String(issue.issueNo).padStart(2, '0')} (phase: ${issue.status}).` },
       { status: 400 },

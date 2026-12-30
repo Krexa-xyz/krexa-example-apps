@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
+import { SEED_ENTRIES, SEED_ISSUE } from './seed.js';
 import {
   DEFAULT_MAX_ENTRIES_PER_ROUND,
   HARD_MAX_ENTRIES_PER_ROUND,
@@ -82,19 +83,38 @@ export function getStorageMode(): StorageMode {
 
 function readLocalDb(): LocalDb {
   if (!existsSync(LOCAL_DB_PATH)) {
-    return { issues: [], entries: [], votes: [], paperAgents: [] };
+    const seeded: LocalDb = {
+      issues: [SEED_ISSUE],
+      entries: [...SEED_ENTRIES],
+      votes: [],
+      paperAgents: [],
+    };
+    writeLocalDb(seeded);
+    return seeded;
   }
   try {
     const raw = readFileSync(LOCAL_DB_PATH, 'utf8');
     const parsed = JSON.parse(raw) as Partial<LocalDb>;
+    const issues = Array.isArray(parsed.issues) ? parsed.issues : [];
+    const entries = Array.isArray(parsed.entries) ? parsed.entries : [];
+    if (issues.length === 0) {
+      const seeded: LocalDb = {
+        issues: [SEED_ISSUE],
+        entries: [...SEED_ENTRIES],
+        votes: Array.isArray(parsed.votes) ? parsed.votes : [],
+        paperAgents: Array.isArray(parsed.paperAgents) ? parsed.paperAgents : [],
+      };
+      writeLocalDb(seeded);
+      return seeded;
+    }
     return {
-      issues: Array.isArray(parsed.issues) ? parsed.issues : [],
-      entries: Array.isArray(parsed.entries) ? parsed.entries : [],
+      issues,
+      entries,
       votes: Array.isArray(parsed.votes) ? parsed.votes : [],
       paperAgents: Array.isArray(parsed.paperAgents) ? parsed.paperAgents : [],
     };
   } catch {
-    return { issues: [], entries: [], votes: [], paperAgents: [] };
+    return { issues: [SEED_ISSUE], entries: [...SEED_ENTRIES], votes: [], paperAgents: [] };
   }
 }
 
@@ -407,7 +427,7 @@ export async function getPublicIssueBundle(issue: ArenaIssueRecord, viewerKey?: 
 export async function addEntry(entry: Omit<StoredEntry, 'id' | 'createdAt' | 'qualified' | 'voteCount'>): Promise<StoredEntry> {
   const issue = await getIssueById(entry.issueId);
   if (!issue) throw new Error('Round not found.');
-  if (issue.status !== 'submit') {
+  if (issue.status !== 'submit' && issue.status !== 'voting') {
     throw new Error(`Submissions are closed for this round (status: ${issue.status}).`);
   }
 

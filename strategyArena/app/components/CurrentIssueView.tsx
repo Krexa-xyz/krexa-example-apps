@@ -13,6 +13,8 @@ import {
 export function CurrentIssueView() {
   const [data, setData] = useState<IssuesApiResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [votingId, setVotingId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -25,7 +27,7 @@ export function CurrentIssueView() {
       });
       const json = (await res.json()) as IssuesApiResponse;
       if (!res.ok) {
-        setError(json.error ?? 'Could not load the current issue.');
+        setError(json.error ?? 'Could not load the current strategies.');
         return;
       }
       setData(json);
@@ -39,6 +41,36 @@ export function CurrentIssueView() {
   useEffect(() => {
     load();
   }, [load]);
+
+  async function handleVote(entryId: string, headline: string) {
+    const current = data?.current;
+    if (!current || votingId) return;
+    setError(null);
+    setNotice(null);
+    setVotingId(entryId);
+    try {
+      const res = await fetch('/api/arena/vote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          issueId: current.issue.id,
+          entryId,
+          voterKey: getOrCreateArenaUserKey(),
+        }),
+      });
+      const json = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        setError(json.error ?? 'Could not record your vote.');
+        return;
+      }
+      setNotice(`Vote recorded for "${headline}"! Thank you for voting.`);
+      await load();
+    } catch {
+      setError('Lost connection while casting your vote. Please retry.');
+    } finally {
+      setVotingId(null);
+    }
+  }
 
   const current = data?.current ?? null;
 
@@ -55,26 +87,16 @@ export function CurrentIssueView() {
         </div>
       ) : null}
 
+      {notice ? (
+        <div className="ar-notice" role="status">
+          <strong>{notice}</strong>
+        </div>
+      ) : null}
+
       {loading ? (
-        <p className="ar-hint">Loading current issue…</p>
+        <p className="ar-hint">Loading top strategies…</p>
       ) : !current ? (
-        <section className="ar-cover-story">
-          <span className="ar-kicker">Vol. I · Inaugural Edition</span>
-          <h1 className="ar-headline">No active issue on the newsstand yet.</h1>
-          <p className="ar-lead">
-            Open the Editor&apos;s Desk (Admin) to publish Issue No. 01 with a locked coin, date
-            window, and $1,000 pretend capital. Once published, readers can submit plain-English
-            rules and vote blindly.
-          </p>
-          <div className="ar-actions">
-            <a href="/arena/admin" className="ar-btn ar-btn-spot">
-              Open Admin desk
-            </a>
-            <a href="/arena/issues" className="ar-btn ar-btn-ghost">
-              Past issues
-            </a>
-          </div>
-        </section>
+        <div className="ar-notice">No strategies loaded right now. Please try refreshing.</div>
       ) : (
         <>
           <section className="ar-intro">
@@ -83,8 +105,9 @@ export function CurrentIssueView() {
             </span>
             <h1 className="ar-headline">{current.issue.title}</h1>
             <p className="ar-lead">
-              Every rule in this issue is decoded once and backtested by Krexa under identical
-              settings. Authors and vote counts stay hidden until results are published.
+              Every strategy below was backtested by Krexa on the exact same coin, dates, and
+              $1,000 of pretend money. Pick your favorite to vote anonymously, or suggest a new
+              strategy to add it to the ballot.
             </p>
           </section>
 
@@ -99,93 +122,99 @@ export function CurrentIssueView() {
               <strong>Capital:</strong> ${current.issue.capitalUsd.toLocaleString()} paper
             </span>
             <span>
-              <strong>Entries:</strong> {current.entryCount}/{current.issue.maxEntries}
+              <strong>Strategies:</strong> {current.entryCount}
             </span>
-            {data?.storageMode === 'local_file' ? (
-              <span className="ar-stamp ar-stamp-muted">Local store (add Supabase env for RLS)</span>
-            ) : (
-              <span className="ar-stamp ar-stamp-ink">Supabase RLS active</span>
-            )}
           </div>
 
           <div className="ar-actions">
-            {current.issue.status === 'submit' ? (
-              <a href="/arena/submit" className="ar-btn ar-btn-spot">
-                Submit a rule
-              </a>
-            ) : null}
-            {current.issue.status === 'voting' ? (
-              <a href="/arena/vote" className="ar-btn ar-btn-spot">
-                Vote blindly
-              </a>
-            ) : null}
-            {current.issue.status === 'results' ? (
-              <a href="/arena/results" className="ar-btn ar-btn-spot">
-                Read Cover Story results
-              </a>
-            ) : null}
+            <a href="/arena/submit" className="ar-btn ar-btn-spot">
+              + Suggest a new strategy
+            </a>
+            <a href="/arena/vote" className="ar-btn ar-btn-ghost">
+              Full blind ballot
+            </a>
             <a href="/arena/issues" className="ar-btn ar-btn-ghost">
-              Browse past issues
+              Past issues
             </a>
           </div>
 
-          {current.entries.length === 0 ? (
-            <div className="ar-notice">
-              This issue has no entries yet. Be the first to submit a plain-English trading rule
-              under the locked settings above.
-            </div>
-          ) : (
-            <section className="ar-columns" aria-label="Submitted articles">
-              {current.entries.map((entry, idx) => {
-                const label = `Entry ${String.fromCharCode(65 + (idx % 26))}`;
-                return (
-                  <article key={entry.id} className="ar-article">
-                    <div className="ar-article-head">
-                      <span className="ar-kicker">{label}</span>
-                      {entry.refused ? (
-                        <span className="ar-stamp ar-stamp-muted">Refused</span>
-                      ) : !entry.qualified ? (
-                        <span className="ar-stamp ar-stamp-muted">Under 5 trades</span>
-                      ) : (
-                        <span className="ar-stamp ar-stamp-ink">Qualified</span>
-                      )}
-                    </div>
+          <section className="ar-columns" aria-label="Top strategies to vote on">
+            {current.entries.map((entry, idx) => {
+              const label = `Strategy ${String.fromCharCode(65 + (idx % 26))}`;
+              const isVoted = current.votedEntryId === entry.id;
+              const canVote =
+                current.issue.status === 'voting' &&
+                !current.votedEntryId &&
+                entry.qualified &&
+                !entry.isOwnEntry;
 
-                    <h2 className="ar-article-title">{entry.headline}</h2>
-                    <span className="ar-byline">
-                      {current.issue.status === 'results' && entry.authorAlias
-                        ? `By ${entry.authorAlias}`
-                        : 'Byline sealed until results'}
-                    </span>
-                    <p className="ar-rule-pull">{excerptRule(entry.ruleText, 190)}</p>
-
-                    {entry.refused ? (
-                      <p className="ar-hint">{entry.refusedReason}</p>
+              return (
+                <article key={entry.id} className="ar-article">
+                  <div className="ar-article-head">
+                    <span className="ar-kicker">{label}</span>
+                    {isVoted ? (
+                      <span className="ar-stamp ar-stamp-spot">Your vote</span>
+                    ) : entry.refused ? (
+                      <span className="ar-stamp ar-stamp-muted">Refused</span>
+                    ) : !entry.qualified ? (
+                      <span className="ar-stamp ar-stamp-muted">Under 5 trades</span>
                     ) : (
-                      <div className="ar-ledger">
-                        <div className="ar-metric">
-                          <span>Net</span>
-                          <strong>{fmtPct(entry.netPct)}</strong>
-                        </div>
-                        <div className="ar-metric">
-                          <span>Trades</span>
-                          <strong>{entry.trades ?? 0}</strong>
-                        </div>
-                        <div className="ar-metric">
-                          <span>Drawdown</span>
-                          <strong>{fmtPct(entry.maxDrawdownPct)}</strong>
-                        </div>
-                        <div className="ar-metric">
-                          <span>Cost drag</span>
-                          <strong>{fmtPct(entry.costDragPct)}</strong>
-                        </div>
-                      </div>
+                      <span className="ar-stamp ar-stamp-ink">Qualified</span>
                     )}
-                  </article>
-                );
-              })}
-            </section>
-          )}
+                  </div>
+
+                  <h2 className="ar-article-title">{entry.headline}</h2>
+                  <p className="ar-rule-pull">{excerptRule(entry.ruleText, 210)}</p>
+
+                  {entry.refused ? (
+                    <p className="ar-hint">{entry.refusedReason}</p>
+                  ) : (
+                    <div className="ar-ledger">
+                      <div className="ar-metric">
+                        <span>Net</span>
+                        <strong>{fmtPct(entry.netPct)}</strong>
+                      </div>
+                      <div className="ar-metric">
+                        <span>Trades</span>
+                        <strong>{entry.trades ?? 0}</strong>
+                      </div>
+                      <div className="ar-metric">
+                        <span>Drawdown</span>
+                        <strong>{fmtPct(entry.maxDrawdownPct)}</strong>
+                      </div>
+                      <div className="ar-metric">
+                        <span>Cost drag</span>
+                        <strong>{fmtPct(entry.costDragPct)}</strong>
+                      </div>
+                    </div>
+                  )}
+
+                  {current.issue.status === 'voting' ? (
+                    <div className="ar-actions">
+                      <button
+                        type="button"
+                        className={isVoted ? 'ar-btn' : 'ar-btn ar-btn-spot'}
+                        disabled={!canVote || Boolean(votingId)}
+                        onClick={() => handleVote(entry.id, entry.headline)}
+                      >
+                        {isVoted
+                          ? 'Vote recorded'
+                          : votingId === entry.id
+                            ? 'Recording vote…'
+                            : entry.isOwnEntry
+                              ? 'Your suggestion'
+                              : !entry.qualified
+                                ? 'Ineligible (< 5 trades)'
+                                : current.votedEntryId
+                                  ? 'Vote already cast'
+                                  : 'Vote for this strategy'}
+                      </button>
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
+          </section>
         </>
       )}
     </>
