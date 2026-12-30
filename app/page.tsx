@@ -49,6 +49,14 @@ const EXAMPLES = [
     points: ['Blind voting & tie handling', 'People’s Choice & Best Performer', 'Paper trading (max 5 agents)'],
     cta: 'Open Strategy Arena →',
   },
+  {
+    href: '/pet',
+    name: 'Strategy Pet',
+    description:
+      'A storybook terrarium where your plain-English trading rule becomes a hand-drawn creature whose mood follows its real paper-agent P&L.',
+    points: ['Real mood thresholds & resting state', 'Diary of real checks & trades', '5-pet cap with waiting list'],
+    cta: 'Open Strategy Pet →',
+  },
 ];
 
 const EXTERNAL_LINKS = [
@@ -85,7 +93,7 @@ export default function HubPage() {
         <main className="hub-main">
           <section className="hub-intro">
             <h1 className="hub-title">
-              Six example apps on <span>one site.</span>
+              Seven example apps on <span>one site.</span>
             </h1>
             <p className="hub-lead">
               Preview each frontpage, see what it does, and jump straight in. Every app uses pretend

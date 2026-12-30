@@ -16,9 +16,9 @@ const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-di
 const plusJakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', weight: ['400', '500', '600', '700'] });
 
 export const metadata: Metadata = {
-  title: 'Krexa Examples — 6 Apps Powered by the Krexa Partner API',
+  title: 'Krexa Examples — 7 Apps Powered by the Krexa Partner API',
   description:
-    'Digest Lab, Stress Test Lab, Strategy Battle, Strategy Tutor, Lookalike Finder, and Strategy Arena — example web apps powered by the Krexa Partner API using test keys only and pretend capital.',
+    'Digest Lab, Stress Test Lab, Strategy Battle, Strategy Tutor, Lookalike Finder, Strategy Arena, and Strategy Pet — example web apps powered by the Krexa Partner API using test keys only and pretend capital.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
